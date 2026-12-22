@@ -619,9 +619,15 @@ var DEFAULT_SHARE_CONFIG={
 };
 var sharedRaw={};
 var shareTimer=null;
+
 function getShareConfig(){
-  try{return JSON.parse(localStorage.getItem(SHARE_KEY)||'null');}catch(e){return null;}
+  try{
+    var saved=JSON.parse(localStorage.getItem(SHARE_KEY)||'null');
+    if(validShareConfig(saved))return saved;
+  }catch(e){}
+  return DEFAULT_SHARE_CONFIG;
 }
+
 
 function saveCustoms(){
   try{localStorage.setItem(CK,JSON.stringify(SENTS.filter(function(s){return s.custom && !s.shared;}).map(function(s){return s.raw;})));}catch(e){}
