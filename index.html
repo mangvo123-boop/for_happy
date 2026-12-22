@@ -611,11 +611,18 @@ function parseCustom(raw){
 var SENTS=BUILTIN.map(buildSentence);
 var CK='morpheme-train-custom';
 var SHARE_KEY='morpheme-train-supabase';
+
+// 공개 배포용 Supabase 설정: 아래 publishable key만 실제 프로젝트 키로 바꿔 주세요.
+var DEFAULT_SHARE_CONFIG={
+  url:'https://glacnaamnunzdxrrghnq.supabase.co',
+  key:'PASTE_SUPABASE_PUBLISHABLE_KEY_HERE'
+};
 var sharedRaw={};
 var shareTimer=null;
 function getShareConfig(){
   try{return JSON.parse(localStorage.getItem(SHARE_KEY)||'null');}catch(e){return null;}
 }
+
 function saveCustoms(){
   try{localStorage.setItem(CK,JSON.stringify(SENTS.filter(function(s){return s.custom && !s.shared;}).map(function(s){return s.raw;})));}catch(e){}
 }
