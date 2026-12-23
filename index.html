@@ -231,7 +231,9 @@ textarea{width:100%;min-height:76px;resize:vertical;font:500 14px/1.6 var(--f-mo
     <details id="share-settings">
       <summary>🌐 모두와 문장 공유 설정</summary>
       <div class="share-body">
-        <p><b>공유 기능을 연결하면</b> 누구나 문장을 추가할 수 있고, 추가된 문장은 같은 주소로 접속한 모든 사람에게 나타납니다.</p>
+        <p><b>문장 공유 기능이 자동으로 연결됩니다.</b></p>
+        <p>방문자는 별도의 Supabase 주소나 키를 입력하지 않아도 문장을 추가하고 함께 사용할 수 있습니다.</p>
+        <p id="share-status" class="share-status" role="status">공유 서버에 연결하고 있습니다...</p>
         <p>최초 한 번 관리자가 Supabase 프로젝트를 만들고 아래 정보를 입력해야 합니다. 입력한 설정은 이 브라우저에만 저장됩니다.</p>
         <label>Supabase Project URL
           <input id="sb-url" type="url" placeholder="https://프로젝트ID.supabase.co">
