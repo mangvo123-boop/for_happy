@@ -1243,11 +1243,13 @@ function startShareSync(){
 }
 (function initShareSettings(){
   var cfg=getShareConfig();
-  if(cfg){
-    $('#sb-url').value=cfg.url||'';
-    $('#sb-key').value=cfg.key||'';
+
+  if(validShareConfig(cfg)){
     startShareSync();
+  }else{
+    setShareStatus('공유 서버 설정을 확인해 주세요.','warn');
   }
+})();
   $('#sb-save').addEventListener('click',function(){
     var next={url:normalizeProjectUrl($('#sb-url').value),key:$('#sb-key').value.trim()};
     if(!validShareConfig(next)){
