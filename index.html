@@ -519,6 +519,25 @@ function buildSentence(def){
   });
   return {text:text.join(' ')+'.',words:def.words,pieces:pieces,n:pieces.length,fuses:fuses,custom:!!def.custom,raw:def.raw};
 }
+async function postSharedCorrection(sentenceId,correctedRaw,cfg){
+  var res=await sharedRequest('shared_sentence_corrections',{
+    method:'POST',
+    headers:{
+      'apikey':cfg.key,
+      'Authorization':'Bearer '+cfg.key,
+      'Content-Type':'application/json',
+      'Prefer':'return=representation'
+    },
+    body:JSON.stringify({
+      sentence_id:sentenceId,
+      corrected_raw:correctedRaw
+    })
+  },cfg);
+
+  var rows=await res.json();
+  return rows&&rows[0]?rows[0]:null;
+}
+
 var sig=function(p){return p.t+'|'+p.k+'|'+(p.notch||'')+'|'+(p.tab||'');};
 
 var TAGMAP={'자립':['free','자립'],'명사':['free','명사'],'대명사':['free','대명사'],'수사':['free','수사'],'부사':['free','부사'],
