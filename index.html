@@ -1230,14 +1230,7 @@ function startShareSync(){
     setShareStatus('공유 서버 설정을 확인해 주세요.', 'warn');
   }
 })();
-  $('#sb-disconnect').addEventListener('click',function(){
-    try{localStorage.removeItem(SHARE_KEY);}catch(e){}
-    if(shareTimer)clearInterval(shareTimer);
-    shareTimer=null;
-    $('#sb-key').value='';
-    setShareStatus('연결을 해제했어요. 기존 공용 문장은 현재 목록에 남아 있지만 새 문장은 이 기기에만 저장됩니다.','');
-  });
-})();
+
 
 /* ---------- 읽는 법 ---------- */
 $('#lg-kinds').innerHTML=Object.keys(KINDS).map(function(k){
