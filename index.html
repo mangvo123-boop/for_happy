@@ -621,10 +621,6 @@ var sharedRaw={};
 var shareTimer=null;
 
 function getShareConfig(){
-  try{
-    var saved=JSON.parse(localStorage.getItem(SHARE_KEY)||'null');
-    if(validShareConfig(saved))return saved;
-  }catch(e){}
   return DEFAULT_SHARE_CONFIG;
 }
 
