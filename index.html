@@ -892,6 +892,71 @@ function renderChips(){
   }).join(''):'<div class="chips-empty">'+(isCustom?'아직 추가된 문장이 없어요. 아래의 「내 문장 추가하기」에서 문장을 추가해 보세요.':'기본 예문이 없어요.')+'</div>';
   $('#c-clear').hidden=!SENTS.some(function(s){return s.custom && !s.shared;});
 }
+
+function initCorrectionEditor(){
+  var input=$('#correction-input');
+  var save=$('#correction-save');
+  var error=$('#correction-error');
+
+  if(!input || !save || save.dataset.ready)return;
+  save.dataset.ready='1';
+
+  $('#chips').addEventListener('click',function(){
+    if(S.sent && S.sent.custom){
+      input.value=S.sent.raw || '';
+      error.textContent='';
+    }
+  });
+
+  save.addEventListener('click',async function(){
+    try{
+      error.textContent='';
+
+      if(!S.sent || !S.sent.custom){
+        throw new Error('수정할 사용자 문장을 먼저 선택해 주세요.');
+      }
+
+      if(!S.sent.shared || !S.sent.sharedId){
+        throw new Error('먼저 문장을 공유 서버에 등록해 주세요.');
+      }
+
+      var correctedRaw=input.value.trim();
+      if(!correctedRaw || correctedRaw.indexOf('/')<0){
+        throw new Error('형태소를 /로 구분해 입력해 주세요.');
+      }
+
+      var parsed=parseCustom(correctedRaw);
+      var rebuilt=buildSentence(parsed);
+
+      var cfg=getShareConfig();
+      if(!validShareConfig(cfg)){
+        throw new Error('공유 서버 설정을 확인해 주세요.');
+      }
+
+      await postSharedCorrection(
+        S.sent.sharedId,
+        correctedRaw,
+        cfg
+      );
+
+      var oldId=S.sent.sharedId;
+      rebuilt.shared=true;
+      rebuilt.sharedId=oldId;
+
+      SENTS[S.idx]=rebuilt;
+      saveCustoms();
+      loadSentence(S.idx,false);
+      renderChips();
+
+      input.value=correctedRaw;
+      error.textContent='수정 결과를 공유했어요.';
+    }catch(e){
+      error.textContent=e.message;
+    }
+  });
+}
+initCorrectionEditor();
+
 function render(quiet){
   renderGoal();
   var nf=renderTrack();
