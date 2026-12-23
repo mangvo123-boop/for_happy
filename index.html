@@ -1224,21 +1224,12 @@ function startShareSync(){
   var cfg=getShareConfig();
 
   if(validShareConfig(cfg)){
+    setShareStatus('공유 서버에 연결하고 있습니다...', '');
     startShareSync();
   }else{
-    setShareStatus('공유 서버 설정을 확인해 주세요.','warn');
+    setShareStatus('공유 서버 설정을 확인해 주세요.', 'warn');
   }
 })();
-  $('#sb-save').addEventListener('click',function(){
-    var next={url:normalizeProjectUrl($('#sb-url').value),key:$('#sb-key').value.trim()};
-    if(!validShareConfig(next)){
-      setShareStatus('올바른 Supabase Project URL과 anon/publishable key를 입력해 주세요.','warn');
-      return;
-    }
-    try{localStorage.setItem(SHARE_KEY,JSON.stringify(next));}catch(e){}
-    setShareStatus('공유 서버에 연결하고 있어요…','');
-    startShareSync();
-  });
   $('#sb-disconnect').addEventListener('click',function(){
     try{localStorage.removeItem(SHARE_KEY);}catch(e){}
     if(shareTimer)clearInterval(shareTimer);
