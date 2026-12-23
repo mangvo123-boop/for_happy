@@ -234,18 +234,7 @@ textarea{width:100%;min-height:76px;resize:vertical;font:500 14px/1.6 var(--f-mo
         <p><b>문장 공유 기능이 자동으로 연결됩니다.</b></p>
         <p>방문자는 별도의 Supabase 주소나 키를 입력하지 않아도 문장을 추가하고 함께 사용할 수 있습니다.</p>
         <p id="share-status" class="share-status" role="status">공유 서버에 연결하고 있습니다...</p>
-        <p>입력한 설정은 이 브라우저에만 저장됩니다.</p>
-        <label>Supabase Project URL
-          <input id="sb-url" type="url" placeholder="https://프로젝트ID.supabase.co">
-        </label>
-        <label>Supabase anon / publishable key
-          <textarea id="sb-key" rows="2" placeholder="공개 anon 또는 publishable 키"></textarea>
-        </label>
-        <div class="actions">
-          <button class="btn primary" id="sb-save" type="button">공유 연결하기</button>
-          <button class="btn" id="sb-disconnect" type="button">이 기기 연결 해제</button>
-        </div>
-        <p id="share-status" class="share-status" role="status">공유 서버가 아직 연결되지 않았습니다. 현재는 이 기기에만 문장이 저장됩니다.</p>
+        <p>방문자는 별도의 Supabase 주소나 키를 입력하지 않아도 문장을 추가하고 함께 사용할 수 있습니다.</p>
         <div class="admin-box">
           <h3>관리자 기능</h3>
           <p class="admin-note">관리자 비밀번호로 로그인하면 공용 문장을 삭제할 수 있어요. 로그인 상태는 이 탭을 닫으면 사라집니다.</p>
@@ -258,18 +247,6 @@ textarea{width:100%;min-height:76px;resize:vertical;font:500 14px/1.6 var(--f-mo
           </div>
           <p id="admin-status" class="share-status" role="status">관리자 로그인이 필요합니다.</p>
         </div>
-        <details class="share-help">
-          <summary>Supabase 설정 방법 보기</summary>
-          <ol>
-            <li>Supabase에서 새 프로젝트를 만듭니다.</li>
-            <li>프로젝트의 SQL Editor를 열고 함께 제공된 <b>형태소기차_공유설정.sql</b> 내용을 실행합니다.</li>
-            <li>Project Settings → API에서 Project URL과 anon 또는 publishable key를 복사해 위에 입력합니다.</li>
-            <li>이 HTML 파일을 웹사이트에 올리고, 친구들도 같은 웹사이트 주소로 접속하면 됩니다.</li>
-          </ol>
-          <p><b>주의:</b> 서비스 역할 키(service_role)는 절대 입력하지 마세요. 이 공유 공간은 공개 문장 게시판이므로 개인정보나 민감한 내용을 입력하지 않도록 안내하세요.</p>
-        </details>
-      </div>
-    </details>
   </section>
 
   <section aria-labelledby="h-goal">
