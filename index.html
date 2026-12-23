@@ -225,6 +225,21 @@ textarea{width:100%;min-height:76px;resize:vertical;font:500 14px/1.6 var(--f-mo
         <div class="actions"><button class="btn primary" id="c-add" type="button">문장 추가</button><button class="btn" id="c-clear" type="button" hidden>이 기기의 개인 추가 문장 지우기</button></div>
       </div>
     </details>
+    
+    <details class="custom" id="correction-editor">
+    <summary>선택한 문장 형태소 수정하기</summary>
+    <div class="custom-body">
+      <p>현재 선택한 문장의 형태소를 직접 수정할 수 있어요.</p>
+      <textarea id="correction-input"
+        spellcheck="false"
+        placeholder="작-/-은 새/가 하늘/을 날-/-았-/-다"></textarea>
+      <p class="err" id="correction-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn primary" id="correction-save" type="button">수정 결과 공유하기</button>
+      </div>
+    </div>
+  </details>
+
   </section>
 
   <section class="share-panel" aria-label="공유 설정">
